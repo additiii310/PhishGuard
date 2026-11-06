@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local datasets
+dataset/*.csv
+dataset/*.zip
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Ignore old trained models
+model/*.pkl
+
+# Keep the active raw URL model
+!model/phishguard_raw_url_model.pkl
