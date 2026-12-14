@@ -54,8 +54,6 @@ def scan_url():
             "error": "Please enter a valid URL."
         }), 400
 
-    url = url.strip()
-
     if any(char.isspace() for char in url):
         return jsonify({
             "error": "URL must not contain spaces."
