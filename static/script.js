@@ -40,9 +40,57 @@ scanForm.addEventListener("submit", async function (event) {
         }
 
         console.log("PhishGuard ML Results:", data);
+        await loadHistory();
 
     } catch (error) {
         result.textContent = error.message;
         result.classList.add("error");
     }
 });
+async function loadHistory() {
+    const historyList = document.getElementById("historyList");
+
+    historyList.textContent = "Loading scan history...";
+
+    try {
+        const response = await fetch("/api/history");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load history.");
+        }
+
+        if (data.history.length === 0) {
+            historyList.textContent = "No scan history available.";
+            return;
+        }
+
+        historyList.innerHTML = "";
+
+        data.history.forEach(scan => {
+            const item = document.createElement("div");
+            item.className = "history-item";
+
+            const url = document.createElement("p");
+            url.textContent = scan.url;
+
+            const details = document.createElement("p");
+            details.textContent =
+                `${scan.result} | ${scan.phishing_probability}% | ${scan.risk_level}`;
+
+            const date = document.createElement("small");
+            date.textContent = scan.scanned_at;
+
+            item.append(url, details, date);
+            historyList.appendChild(item);
+        });
+
+    } catch (error) {
+        historyList.textContent = error.message;
+    }
+}
+
+document.getElementById("refreshHistory")
+    .addEventListener("click", loadHistory);
+
+loadHistory();

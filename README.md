@@ -12,9 +12,14 @@ The system analyzes URL patterns and classifies submitted URLs as either Legitim
 - Machine Learning classification using raw URL text
 - Phishing probability estimation
 - Risk assessment: Low, Medium, and High
-- URL validation
+- URL validation and input handling
 - Real-time scanning through a web interface
 - Flask-based backend integration
+- SQLite database for scan history
+- Automatic saving of successful URL scans
+- Scan history retrieval through REST API
+- Scan history display on the web dashboard
+- Refreshable scan history
 - User-friendly cybersecurity dashboard
 
 ## 3. Technologies Used
@@ -28,7 +33,9 @@ The system analyzes URL patterns and classifies submitted URLs as either Legitim
 | Logistic Regression | URL classification |
 | Pandas | Dataset processing |
 | Joblib | Model serialization |
+| Database | SQLite |
 | HTML, CSS, JavaScript | Frontend development |
+
 
 ## 4. Machine Learning Approach
 
@@ -164,7 +171,7 @@ python app.py
 Open the application in your browser:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:5001
 ```
 
 Note: The trained model file and dataset must be available locally for the application and model training respectively.
