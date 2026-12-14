@@ -186,3 +186,11 @@ Developed as a B.Tech Computer Science and Engineering cybersecurity project.
 
 **Project Name:** PhishGuard  
 **Category:** Artificial Intelligence and Cybersecurity
+
+## 12. Future Scope
+
+- Integration with real-time phishing threat intelligence feeds.
+- Browser extension for automatic URL checking.
+- Improved detection using larger and updated datasets.
+- Deployment on a cloud platform.
+- Enhanced user interface and reporting features.
