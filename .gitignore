@@ -29,3 +29,7 @@ model/*.pkl
 
 # Keep the active raw URL model
 !model/phishguard_raw_url_model.pkl
+
+# Local database and backup
+database/
+app_backup_before_database.py
